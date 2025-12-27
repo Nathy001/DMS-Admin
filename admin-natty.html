@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMB | Enterprise Certification & History</title>
+    
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+      import { 
+        getFirestore, doc, getDoc, getDocs, setDoc, collection, addDoc, updateDoc, deleteDoc, query, orderBy 
+      } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCaNoKGGwqNsKoSmIyDwznvbwo46Y76APk",
+        authDomain: "dmb-5b8e2.firebaseapp.com",
+        projectId: "dmb-5b8e2",
+        storageBucket: "dmb-5b8e2.firebasestorage.app",
+        messagingSenderId: "225510920822",
+        appId: "1:225510920822:web:ef3cf177e3dad50d0ac557"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      window.firebaseDb = getFirestore(app);
+      
+      // Global Firebase Mapping
+      window.fbDoc = doc;
+      window.fbGetDoc = getDoc;
+      window.fbGetDocs = getDocs;
+      window.fbSetDoc = setDoc;
+      window.fbCollection = collection;
+      window.fbAddDoc = addDoc;
+      window.fbDeleteDoc = deleteDoc;
+      window.fbQuery = query;
+      window.fbOrderBy = orderBy;
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --azure-blue: #0078d4;
+            --azure-dark: #005a9e;
+            --white-milk: #f8f9fa;
+            --neutral-800: #1f2937;
+            --success: #10b981;
+            --radius-lg: 0.75rem;
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body { font-family: 'Inter', sans-serif; background-color: var(--white-milk); color: var(--neutral-800); margin: 0; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .section { padding: 4rem 0; }
+        
+        .nav-main { background: white; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 100; padding: 1rem 0; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { font-weight: 800; color: var(--azure-blue); text-decoration: none; font-size: 1.2rem; }
+
+        .hero { background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%); color: white; padding: 3rem 0; text-align: center; }
+        
+        .card { background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid #eee; margin-bottom: 20px;}
+        .btn { padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .btn-primary { background: var(--azure-blue); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-outline { background: transparent; border: 1px solid #ccc; font-size: 0.9rem; }
+        .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+        
+        .form-control { width: 100%; padding: 0.8rem; margin-top: 0.5rem; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+        
+        .certificate-preview { background: #e5e7eb; min-height: 400px; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 1rem; }
+        .certificate-template { display: none; width: 100%; background: white; }
+        .certificate-template.active { display: block; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; padding: 2rem; border-radius: 16px; width: 95%; max-width: 800px; max-height: 90vh; overflow-y: auto; }
+
+        #toastContainer { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+        .toast { background: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 10px; border-left: 5px solid var(--azure-blue); }
+        
+        .d-none { display: none; }
+        .loading { width: 18px; height: 18px; border: 2px solid #f3f3f3; border-top: 2px solid var(--azure-blue); border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        th { background: #f9f9f9; color: #666; font-weight: 600; }
+        .tab-btn { padding: 10px 20px; cursor: pointer; border-bottom: 2px solid transparent; font-weight: 600; }
+        .tab-btn.active { border-bottom: 2px solid var(--azure-blue); color: var(--azure-blue); }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-main">
+        <div class="container nav-container">
+            <a href="#" class="nav-brand">DMB CERTIFICATION</a>
+            <div>
+                <button onclick="loginAdmin()" class="btn btn-outline btn-sm"><i class="fas fa-lock"></i> Admin Dashboard</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Professional Certification</h1>
+            <p>Enter your code to download your official DMB certificate.</p>
+        </div>
+    </header>
+
+    <main class="container section">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="card">
+                <h3>Verification</h3>
+                <input type="text" id="studentName" class="form-control" placeholder="Your Full Name">
+                <input type="text" id="certificateCode" class="form-control" placeholder="DMB-2025-XXXX" style="margin-top:15px">
+                <button id="generateBtn" onclick="generateCertificate()" class="btn btn-primary" style="width: 100%; margin-top:20px">Generate</button>
+                <p style="text-align: center; margin-top: 1rem;">No code? <a href="javascript:void(0)" onclick="showRequestModal()">Request one here</a></p>
+            </div>
+
+            <div class="card">
+                <h3>Preview</h3>
+                <div id="certificatePreview" class="certificate-preview">
+                    <div id="placeholderText">Preview will appear here</div>
+                    <div id="certificateTemplate" class="certificate-template"></div>
+                </div>
+                <div id="certificateActions" class="d-none" style="margin-top: 1rem;">
+                    <button onclick="downloadCertificate()" class="btn btn-success" style="width: 100%;">Download PNG</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div style="display: flex; gap: 20px; border-bottom: 1px solid #eee; margin-bottom: 20px;">
+                <div id="tabReq" class="tab-btn active" onclick="switchTab('requests')">Pending Requests</div>
+                <div id="tabHist" class="tab-btn" onclick="switchTab('history')">Generation History</div>
+                <button onclick="hideAdminPanel()" style="margin-left:auto; border:none; background:none; cursor:pointer; font-size:20px">&times;</button>
+            </div>
+
+            <div id="adminRequests">
+                <div style="display:flex; justify-content:space-between; align-items:center">
+                    <p>Approve requests to generate codes.</p>
+                    <button onclick="fetchRequests()" class="btn btn-outline btn-sm"><i class="fas fa-sync"></i> Refresh</button>
+                </div>
+                <table>
+                    <thead><tr><th>Student</th><th>WhatsApp</th><th>Action</th></tr></thead>
+                    <tbody id="reqList"></tbody>
+                </table>
+            </div>
+
+            <div id="adminHistory" class="d-none">
+                <div style="display:flex; justify-content:space-between; align-items:center">
+                    <p>All codes issued to date.</p>
+                    <button onclick="fetchHistory()" class="btn btn-outline btn-sm"><i class="fas fa-sync"></i> Refresh</button>
+                </div>
+                <table>
+                    <thead><tr><th>Name</th><th>Generated Code</th><th>Date</th></tr></thead>
+                    <tbody id="histList"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="requestCodeModal" class="modal">
+        <div class="modal-content">
+            <h3>Request Code</h3>
+            <input type="text" id="reqName" class="form-control" placeholder="Name">
+            <input type="text" id="reqPhone" class="form-control" placeholder="Phone (e.g. 080123...)" style="margin-top:10px">
+            <button onclick="sendCertificateRequest()" class="btn btn-primary" style="width: 100%; margin-top:20px">Submit</button>
+            <button onclick="hideRequestModal()" class="btn btn-outline" style="width:100%; margin-top:10px">Cancel</button>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script>
+        const ToastSystem = {
+            show(m, c) {
+                const t = document.createElement('div'); t.className='toast'; t.style.borderLeftColor=c; t.innerHTML=m;
+                document.getElementById('toastContainer').appendChild(t); setTimeout(()=>t.remove(), 4000);
+            },
+            success(m){this.show(m,'#10b981')}, error(m){this.show(m,'#ef4444')}
+        };
+
+        // --- ADMIN LOGIN ---
+        function loginAdmin() {
+            const pass = prompt("Enter Admin Password:");
+            if(pass === "admin123") { // Change this password!
+                showAdminPanel();
+            } else {
+                ToastSystem.error("Unauthorized Access");
+            }
+        }
+
+        // --- TAB NAVIGATION ---
+        function switchTab(tab) {
+            if(tab === 'requests') {
+                document.getElementById('adminRequests').classList.remove('d-none');
+                document.getElementById('adminHistory').classList.add('d-none');
+                document.getElementById('tabReq').classList.add('active');
+                document.getElementById('tabHist').classList.remove('active');
+                fetchRequests();
+            } else {
+                document.getElementById('adminRequests').classList.add('d-none');
+                document.getElementById('adminHistory').classList.remove('d-none');
+                document.getElementById('tabReq').classList.remove('active');
+                document.getElementById('tabHist').classList.add('active');
+                fetchHistory();
+            }
+        }
+
+        // --- CORE LOGIC (FETCHING & APPROVING) ---
+        async function fetchRequests() {
+            const list = document.getElementById('reqList');
+            list.innerHTML = "<tr><td colspan='3'>Loading...</td></tr>";
+            const snap = await window.fbGetDocs(window.fbCollection(window.firebaseDb, "certificateRequests"));
+            list.innerHTML = "";
+            snap.forEach(doc => {
+                const data = doc.data();
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${data.name}</td><td>${data.phone}</td>
+                    <td><button onclick="approve('${doc.id}', '${data.name}', '${data.phone}')" class="btn btn-success btn-sm">Approve & Send</button></td>`;
+                list.appendChild(tr);
+            });
+        }
+
+        async function approve(id, name, phone) {
+            const code = `DMB-2025-${Math.floor(1000 + Math.random() * 9000)}`;
+            let cleanPhone = phone.replace(/\D/g, '');
+            if(cleanPhone.startsWith('0')) cleanPhone = '234' + cleanPhone.substring(1);
+
+            try {
+                // 1. Create Active Code
+                await window.fbSetDoc(window.fbDoc(window.firebaseDb, "certificates", code), { code, studentName: name, valid: true });
+                
+                // 2. Add to History (New Feature)
+                await window.fbAddDoc(window.fbCollection(window.firebaseDb, "certificateHistory"), {
+                    name, code, phone, date: new Date().toISOString()
+                });
+
+                // 3. Clear Request
+                await window.fbDeleteDoc(window.fbDoc(window.firebaseDb, "certificateRequests", id));
+                
+                // Show code to admin first
+                alert(`CODE GENERATED: ${code}\nOpening WhatsApp for ${name}...`);
+
+                const msg = encodeURIComponent(`Hello ${name}! Your DMB Code is: ${code}\nDownload at: ${window.location.origin}`);
+                window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
+                fetchRequests();
+            } catch(e) { ToastSystem.error("Database Error"); }
+        }
+
+        async function fetchHistory() {
+            const list = document.getElementById('histList');
+            list.innerHTML = "<tr><td colspan='3'>Loading history...</td></tr>";
+            
+            // Query sorted by latest date
+            const q = window.fbQuery(window.fbCollection(window.firebaseDb, "certificateHistory"), window.fbOrderBy("date", "desc"));
+            const snap = await window.fbGetDocs(q);
+            
+            list.innerHTML = "";
+            snap.forEach(doc => {
+                const data = doc.data();
+                const tr = document.createElement('tr');
+                const dateShort = new Date(data.date).toLocaleDateString();
+                tr.innerHTML = `<td>${data.name}</td><td><strong style="color:var(--azure-blue)">${data.code}</strong></td><td>${dateShort}</td>`;
+                list.appendChild(tr);
+            });
+        }
+
+        // --- REUSEABLE UI HELPERS ---
+        function showAdminPanel() { document.getElementById('adminModal').classList.add('active'); fetchRequests(); }
+        function hideAdminPanel() { document.getElementById('adminModal').classList.remove('active'); }
+        function showRequestModal() { document.getElementById('requestCodeModal').classList.add('active'); }
+        function hideRequestModal() { document.getElementById('requestCodeModal').classList.remove('active'); }
+
+        async function sendCertificateRequest() {
+            const name = document.getElementById('reqName').value;
+            const phone = document.getElementById('reqPhone').value;
+            if(!name || !phone) return ToastSystem.error("Fields required");
+            await window.fbAddDoc(window.fbCollection(window.firebaseDb, "certificateRequests"), { name, phone, date: new Date().toISOString() });
+            window.location.href = `https://wa.me/234916426235?text=${encodeURIComponent("Requested Code for " + name)}`;
+        }
+
+        async function generateCertificate() {
+            const name = document.getElementById('studentName').value.trim();
+            const code = document.getElementById('certificateCode').value.trim().toUpperCase();
+            if(!name || !code) return ToastSystem.error("Missing input");
+            
+            const btn = document.getElementById('generateBtn');
+            btn.innerHTML = '<span class="loading"></span> Checking...';
+            
+            const snap = await window.fbGetDoc(window.fbDoc(window.firebaseDb, "certificates", code));
+            if(!snap.exists()) { btn.innerHTML = "Generate"; return ToastSystem.error("Invalid Code"); }
+
+            document.getElementById('placeholderText').classList.add('d-none');
+            const template = document.getElementById('certificateTemplate');
+            template.innerHTML = `<div id="draw" style="padding:40px; border:15px solid #0078d4; text-align:center; background:white;">
+                <h1 style="color:#0078d4">DMB CERTIFICATION</h1>
+                <p>Awarded to</p><h2>${name}</h2><p>For Completion of Bootcamp</p>
+                <div style="margin-top:30px; font-size:10px; color:#999">ID: ${code}</div>
+            </div>`;
+            template.classList.add('active');
+            document.getElementById('certificateActions').classList.remove('d-none');
+            btn.innerHTML = "Generate";
+        }
+
+        async function downloadCertificate() {
+            const canvas = await html2canvas(document.getElementById('draw'));
+            const a = document.createElement('a'); a.href = canvas.toDataURL(); a.download="DMB_Cert.png"; a.click();
+        }
+    </script>
+</body>
+</html>
